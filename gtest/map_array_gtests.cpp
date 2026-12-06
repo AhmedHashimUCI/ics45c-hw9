@@ -58,3 +58,53 @@ TEST(MapArrayTests, Iteration) {
         EXPECT_EQ(value, i++);
     }
 }
+
+TEST(MapArrayTests, EmptyContainer) {
+    MapArray<int, int> m;
+
+    EXPECT_EQ(m.begin(), m.end());
+}
+
+TEST(MapArrayTests, DefaultValue) {
+    MapArray<std::string, int> m;
+
+    EXPECT_EQ(m["apple"], 0);
+}
+
+TEST(MapArrayTests, ExistingKey) {
+    MapArray<std::string, int> m;
+
+    m["apple"] = 10;
+    m["apple"] += 5;
+
+    EXPECT_EQ(m["apple"], 15);
+    EXPECT_EQ(m.end() - m.begin(), 1);
+}
+
+TEST(MapArrayTests, SortedInsertion) {
+    MapArray<std::string, int> m;
+
+    m["zebra"] = 1;
+    m["apple"] = 2;
+    m["cat"] = 3;
+    m["banana"] = 4;
+
+    auto it = m.begin();
+
+    EXPECT_EQ(it[0].first, "apple");
+    EXPECT_EQ(it[1].first, "banana");
+    EXPECT_EQ(it[2].first, "cat");
+    EXPECT_EQ(it[3].first, "zebra");
+}
+
+TEST(MapArrayTests, WordCounting) {
+    MapArray<std::string, int> m;
+
+    ++m["apple"];
+    ++m["banana"];
+    ++m["apple"];
+
+    EXPECT_EQ(m["apple"], 2);
+    EXPECT_EQ(m["banana"], 1);
+    EXPECT_EQ(m.end() - m.begin(), 2);
+}
